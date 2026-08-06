@@ -9,7 +9,7 @@ using System.Text;
 public interface IPostService
 {
     IEnumerable<PostDto> GetPosts();
-    PostDto GetPost(String slug);
+    PostDto? GetPost(String slug);
     CreatePostResponseDto CreatePost(CreatePostDto createPostDto);
 }
 
@@ -27,9 +27,10 @@ public class PostService : IPostService
         return _context.Posts.Select(post => post.AsDto());
     }
 
-    public PostDto GetPost(string slug)
+    public PostDto? GetPost(string slug)
     {
-        return getPost(slug).AsDto();
+        var post = getPost(slug);
+        return post?.AsDto();
     }
 
     public CreatePostResponseDto CreatePost(CreatePostDto createPostDto)
